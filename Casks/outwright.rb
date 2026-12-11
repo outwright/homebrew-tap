@@ -1,25 +1,22 @@
 cask "outwright" do
-  version "0.3.0"
-  sha256 "9882c204d5cf42f2eabe88ea1ce0a8a8b9171b62cb140ac4039f8a6d8a916202"
+  version "0.3.1"
+  sha256 "a1cc5dcff51c6e91658840a8cfa9d356feb89dc7f480f84f4390bc5a413e9bca"
 
   url "https://github.com/outwright/outwright-apple/releases/download/v#{version}/Outwright-#{version}.pkg"
   name "Outwright"
   desc "Mail, calendar and contacts app"
   homepage "https://outwright.app/mac"
 
-  depends_on macos: ">= :tahoe"
+  depends_on macos: :tahoe
 
   pkg "Outwright-#{version}.pkg"
   binary "#{appdir}/Outwright.app/Contents/Helpers/outwright"
 
-  postflight do
-    system_command "/usr/bin/open", args: ["#{appdir}/Outwright.app"]
-  end
-
   # The app, when this user runs it, quits first, so it does not start the daemon again (asked by
   # its bundle id only when running, so it is never launched; a refusal is said, and brew's quit
   # below asks again). The daemon then finishes its jobs, for at most the two minutes a question
-  # to the owner waits, and is stopped. An upgrade opens the new app again (postflight).
+  # to the owner waits, and is stopped. An upgrade opens the new app again (the installer's postinstall,
+  # scripts/agent-pkg-postinstall.sh).
   # launchctl removes the login item the older Outwright Agent registered. The installer's
   # receipt (app.outwright.outwright.pkg, scripts/agent-notarize.sh) removes the app's files.
   uninstall early_script: {
