@@ -1,6 +1,6 @@
 cask "outwright" do
-  version "0.3.1"
-  sha256 "a1cc5dcff51c6e91658840a8cfa9d356feb89dc7f480f84f4390bc5a413e9bca"
+  version "0.3.2"
+  sha256 "b4543b9d8fb2b9f39da4efca4d069369546c93be4c2f4bca9662fb370c7731dc"
 
   url "https://github.com/outwright/outwright-apple/releases/download/v#{version}/Outwright-#{version}.pkg"
   name "Outwright"
